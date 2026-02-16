@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elastix_ngff_converter"
+version = "0.1.0"
+description = "Convert Elastix registration data to NGFF format"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+    {name = "Jo Müller", email = "jo.mueller@czbiohub.org"}
+]
+keywords = ["elastix", "ngff", "zarr", "image-registration", "ome"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "napari",
+    "pyqt5",
+    "ngff-zarr @ git+https://github.com/jo-mueller/ngff-zarr.git@RFC5#subdirectory=py",
+    "napari-ome-zarr @ git+https://github.com/will-moore/napari-ome-zarr.git@rfc5_coordinateSystems",
+    "bioio",
+    "bioio-czi",
+    "dask-image",
+    "numcodecs==0.15.1"
+]
+
+[project.urls]
+Homepage = "https://github.com/jo-mueller/elastix-to-ngff-conversion"
+Documentation = "https://github.com/jo-mueller/elastix-to-ngff-conversion"
+Repository = "https://github.com/jo-mueller/elastix-to-ngff-conversion.git"
+"Bug Tracker" = "https://github.com/jo-mueller/elastix-to-ngff-conversion/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["elastix_ngff_converter"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
